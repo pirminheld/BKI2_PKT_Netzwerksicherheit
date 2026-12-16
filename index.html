@@ -2,10 +2,10 @@
 <html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weihnachtswerkstatt · 2BKI2</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#092e32;color:#fff9e9;font:clamp(18px,2.1vw,38px)/1.32 system-ui}main{width:93%;max-width:1700px;margin:2vh auto}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:.45em;flex-wrap:wrap}header{color:#8fe7ce;font-size:.8em;font-weight:700;letter-spacing:.05em}h1{font-size:1.75em;line-height:1.1;margin:.5em 0}article{background:#fff9e9;color:#092e32;padding:.8em 1em;border-radius:.6em;border-left:.3em solid #ffbc63}p{margin:.5em 0}aside{margin:.7em 0;color:#ffcf86;font-weight:600}button{background:#15474b;color:white;border:1px solid #78aeaa;border-radius:.45em;font:inherit;padding:.45em .7em;cursor:pointer}button:hover,button:focus{outline:2px solid white}button:disabled{opacity:.35}footer{font-size:.76em;margin-top:1em;border-top:1px solid #49706f;padding-top:.8em}#time{font-variant-numeric:tabular-nums;font-size:1.35em}table{width:100%;border-collapse:collapse;font-size:.93em}td,th{text-align:left;padding:.18em;border-bottom:1px solid #b1c7bb}code{font-size:1.04em}small{color:#a7f4d0}
+*{box-sizing:border-box}body{margin:0;background:#092e32;color:#fff9e9;font:clamp(18px,2.1vw,38px)/1.32 system-ui}main{width:93%;max-width:1700px;margin:2vh auto}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:.45em;flex-wrap:wrap}header{color:#8fe7ce;font-size:.8em;font-weight:700;letter-spacing:.05em}h1{font-size:1.75em;line-height:1.1;margin:.5em 0}article{background:#fff9e9;color:#092e32;padding:.8em 1em;border-radius:.6em;border-left:.3em solid #ffbc63}p{margin:.5em 0}aside{margin:.7em 0;color:#ffcf86;font-weight:600}button{background:#15474b;color:white;border:1px solid #78aeaa;border-radius:.45em;font:inherit;padding:.45em .7em;cursor:pointer}button:hover,button:focus{outline:2px solid white}button:disabled{opacity:.35}footer{font-size:.76em;margin-top:1em;border-top:1px solid #49706f;padding-top:.8em}table{width:100%;border-collapse:collapse;font-size:.93em}td,th{text-align:left;padding:.18em;border-bottom:1px solid #b1c7bb}code{font-size:1.04em}small{color:#a7f4d0}
 @media screen and (min-aspect-ratio:3/2){body{font-size:min(2vw,3.2vh)}}
 dialog{margin:auto;width:min(92vw,48em);border:0;border-radius:.6em;padding:1.2em;background:#fff9e9;color:#092e32}dialog::backdrop{background:#03191bdb}dialog b{color:#005a56}dialog h2{margin:0 0 .45em;font-size:1.25em}dialog button{margin-top:.5em}#hint{background:#ffcf86;color:#142e31;font-weight:700}
-@media(max-width:720px){body{font-size:17px}main{width:91%}header{font-size:.72em}h1{font-size:1.55em}footer{font-size:.95em;gap:.8em}footer nav:nth-child(2){order:3;width:100%;justify-content:center}dialog{padding:1em}button{min-height:44px}article{padding:.8em}}
+@media(max-width:720px){body{font-size:17px}main{width:91%}header{font-size:.72em}h1{font-size:1.55em}footer{font-size:.95em;gap:.8em}dialog{padding:1em}button{min-height:44px}article{padding:.8em}}
 header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radius:.28em;padding:.22em}.topic{margin-right:auto}#step{white-space:nowrap}#share{display:flex;align-items:center;gap:.55em;padding:.2em .5em;font-size:.88em}#share img{height:2.45em}#qrview{width:min(94vw,30em);text-align:center}#qrview img{width:min(75vw,48vh);display:block;margin:auto}#qrview a{font-size:.77em;color:#124c52;overflow-wrap:anywhere}.legal{display:inline-block;color:#a7f4d0;font-size:.68em;margin-top:.85em}
 @media(max-width:720px){header{font-size:12px;gap:6px;letter-spacing:0}.topic{font-size:11px}#share span{display:none}#share{padding:3px}#share img{height:36px}.legal{font-size:15px}}
 #compare{background:#ffcf86;color:#142e31;margin:0 0 .65em;font-weight:600}#compare:focus-visible{outline:3px solid #005a56}.house{font-size:.94em}.house p{margin:.36em 0}.house strong{color:#005a56}
@@ -32,7 +32,7 @@ header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radiu
 <main>
 <header><img class="fts" src="FTS_logo.png" alt="Feintechnikschule"><span class="topic">NETZWERKSICHERHEIT · 2BKI2</span><span id="step"></span><button id="share" aria-label="QR-Code vergrößern" onclick="document.getElementById('qrview').showModal()"><img src="QR_Code.png" alt=""><span>QR-Code</span></button></header>
 <h1 id="title"></h1><article id="facts"></article><aside id="task"></aside>
-<footer><nav><button id="prev">← Zurück</button><button id="next">Weiter →</button></nav><nav><b id="time"></b><button id="run">Start</button><button id="reset">Neu</button></nav><button id="hint">Lernhilfe</button></footer>
+<footer><nav><button id="prev">← Zurück</button><button id="next">Weiter →</button></nav><button id="hint">Lernhilfe</button></footer>
 <a class="legal" href="impressum.html">Impressum &amp; Rechtliches</a></main>
 <dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><button id="compare" type="button" hidden>Gebäudevergleich</button><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
 <script>
@@ -181,13 +181,10 @@ function toggleSample(){
 $('facts').innerHTML='<b>Beispiel · Dienst und TCP-Port</b><p>Aktiv ohne Quellenbegrenzung<br>telnet 23 · ftp 21 · www 80 · winbox 8291 · api 8728</p><p>Aktiv nur für 192.168.88.0/24 &nbsp; ssh 22</p><p>Deaktiviert ohne Quelleneintrag &nbsp; www-ssl 443 · api-ssl 8729</p><button id="backSample">Zurück zum Auftrag</button>'
 $('backSample').onclick=()=>{$('facts').innerHTML=original}
 }
-let i=0,left,timer,end
-function clock(){$('time').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
-function stop(){clearInterval(timer);timer=null;$('run').textContent='Start'}
-function reset(){stop();left=pages[i][3]*60;clock()}
-function render(){reset();$('step').textContent=(i+1)+' / '+pages.length;['title','facts','task'].forEach((id,j)=>$(id).innerHTML=pages[i][j]);$('prev').disabled=!i;$('next').disabled=i===pages.length-1}
+let i=0
+function render(){$('step').textContent=(i+1)+' / '+pages.length;['title','facts','task'].forEach((id,j)=>$(id).innerHTML=pages[i][j]);$('prev').disabled=!i;$('next').disabled=i===pages.length-1}
 
-$('prev').onclick=()=>{i--;render()};$('next').onclick=()=>{i++;render()};$('reset').onclick=reset
-$('run').onclick=()=>{if(timer)return stop();if(!left)reset();end=Date.now()+left*1000;$('run').textContent='Pause';timer=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));clock();if(!left)stop()},200)}
+$('prev').onclick=()=>{i--;render()};$('next').onclick=()=>{i++;render()}
+
 render()
 </script></html>
