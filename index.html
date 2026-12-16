@@ -6,12 +6,15 @@
 @media screen and (min-aspect-ratio:3/2){body{font-size:min(2vw,3.2vh)}}
 dialog{margin:auto;width:min(92vw,48em);border:0;border-radius:.6em;padding:1.2em;background:#fff9e9;color:#092e32}dialog::backdrop{background:#03191bdb}dialog b{color:#005a56}dialog h2{margin:0 0 .45em;font-size:1.25em}dialog button{margin-top:.5em}#hint{background:#ffcf86;color:#142e31;font-weight:700}
 @media(max-width:720px){body{font-size:17px}main{width:91%}header{font-size:.72em}h1{font-size:1.55em}footer{font-size:.95em;gap:.8em}footer nav:nth-child(2){order:3;width:100%;justify-content:center}dialog{padding:1em}button{min-height:44px}article{padding:.8em}}
+header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radius:.28em;padding:.22em}.topic{margin-right:auto}#step{white-space:nowrap}#share{display:flex;align-items:center;gap:.55em;padding:.2em .5em;font-size:.88em}#share img{height:2.45em}#qrview{width:min(94vw,30em);text-align:center}#qrview img{width:min(75vw,48vh);display:block;margin:auto}#qrview a{font-size:.77em;color:#124c52;overflow-wrap:anywhere}.legal{display:inline-block;color:#a7f4d0;font-size:.68em;margin-top:.85em}
+@media(max-width:720px){header{font-size:12px;gap:6px;letter-spacing:0}.topic{font-size:11px}#share span{display:none}#share{padding:3px}#share img{height:36px}.legal{font-size:15px}}
 </style>
 <main>
-<header><span>❄ &nbsp; NETZWERKSICHERHEIT &nbsp; / &nbsp; 2BKI2</span><span id="step"></span></header>
+<header><img class="fts" src="FTS_logo.png" alt="Feintechnikschule"><span class="topic">NETZWERKSICHERHEIT · 2BKI2</span><span id="step"></span><button id="share" aria-label="QR-Code vergrößern" onclick="document.getElementById('qrview').showModal()"><img src="QR_Code.png" alt=""><span>QR-Code</span></button></header>
 <h1 id="title"></h1><article id="facts"></article><aside id="task"></aside>
 <footer><nav><button id="prev">← Zurück</button><button id="next">Weiter →</button></nav><nav><b id="time"></b><button id="run">Start</button><button id="reset">Neu</button></nav><button id="hint">Lernhilfe</button></footer>
-</main><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
+<a class="legal" href="impressum.html">Impressum &amp; Rechtliches</a></main>
+<dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
 function table(rows){return '<table>'+rows.split('/').map((r,i)=>'<tr>'+r.split('|').map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
