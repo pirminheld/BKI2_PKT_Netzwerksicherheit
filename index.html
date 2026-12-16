@@ -48,7 +48,16 @@ header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radiu
 #portOpen{background:#ffcf86;color:#142e31;border-color:#946632;font-weight:650}
 #portOpen,#facts #sample{font-size:.86em;margin:.22em .2em .08em 0}
 #portOpen:focus-visible,#portGuide button:focus-visible{outline:3px solid #097064}
-@media(max-width:600px){#portGuide{padding:.75em}.servicePanel table{font-size:clamp(12px,3.6vw,16px)}.servicePanel :is(td,th){padding:.55em .18em}.servicePanel td:last-child{overflow-wrap:anywhere}}</style>
+@media(max-width:600px){#portGuide{padding:.75em}.servicePanel table{font-size:clamp(12px,3.6vw,16px)}.servicePanel :is(td,th){padding:.55em .18em}.servicePanel td:last-child{overflow-wrap:anywhere}}#servicesHelp{background:#ffcf86;color:#142e31;font-weight:650;margin:0 0 .65em}
+#servicesHelp:focus-visible,#serviceList button:focus-visible{outline:3px solid #006054;outline-offset:2px}
+#serviceList{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em;margin:.55em 0 .8em}
+#serviceList button{margin:0;padding:.45em .2em;font-weight:650}
+#serviceList button[aria-pressed=true]{background:#ffcf86;color:#103934;border:2px solid #916122}
+#serviceDescription{padding:.8em 1em;background:#e1f1ea;border-left:.3em solid #067365;border-radius:.45em}
+#serviceDescription h3{color:#07584f;margin:0;font-size:1.1em}
+#serviceDescription p:last-child{margin-bottom:0}
+@media(max-width:600px){#serviceList{grid-template-columns:repeat(2,1fr)}#guide:has(#serviceList){padding:.8em}#guide:has(#serviceList) h2{font-size:1.05em}}
+</style>
 <main>
 <header><img class="fts" src="FTS_logo.png" alt="Feintechnikschule"><span class="topic">NETZWERKSICHERHEIT · 2BKI2</span><span id="step"></span><button id="share" aria-label="QR-Code vergrößern" onclick="document.getElementById('qrview').showModal()"><img src="QR_Code.png" alt=""><span>QR-Code</span></button></header>
 <h1 id="title"></h1><div class="lesson"><article id="facts"></article><aside id="task"></aside></div>
@@ -69,7 +78,7 @@ header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radiu
 <p><b>Status</b> · X bedeutet deaktiviert. Auch dann bleibt die Portnummer eingetragen. In diesem Beispiel sind Zeilen ohne X aktiv.</p>
 <p><b>Quelle</b> · „Available From“ oder „Address“ zeigt die erlaubten Quelladressen. Bei einem leeren Feld tragen Sie einen Strich ein. Die Firewall kann den Zugriff weiterhin begrenzen.</p>
 <form method="dialog"><button>Zurück zu Aufgabe 3</button></form></dialog>
-<dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><button id="compare" type="button" hidden>Gebäudevergleich</button><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
+<dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><button id="compare" type="button" hidden>Gebäudevergleich</button><button id="servicesHelp" type="button" hidden>Dienste erkunden</button><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
 function table(rows){return '<table>'+rows.split('/').map((r,i)=>'<tr>'+r.split('|').map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
@@ -158,7 +167,37 @@ function setupWorkshop(){
  }
  paint()
 }
+const serviceGlossary=[
+ ['telnet','Telnet · Textkonsole','Sie tippen Befehle auf dem PC ein. Der Router führt sie aus und sendet Text zurück. Telnet überträgt die Daten im Klartext.','Sie fragen per Textbefehl ab, wie lange der Router schon läuft.'],
+ ['ftp','FTP · Dateien übertragen','FTP steht für File Transfer Protocol. Damit lassen sich Dateien zwischen einem PC und dem Speicher des Routers übertragen. Klassisches FTP verschlüsselt die Übertragung nicht.','Sie kopieren eine gespeicherte Konfigurationsdatei vom Router auf den PC.'],
+ ['www','WWW · Webverwaltung über HTTP','Der Router stellt seine Bedienoberfläche WebFig im Browser bereit. HTTP überträgt die Daten im Klartext.','Sie geben die Routeradresse im Browser ein und sehen die Anmeldeseite. Das Aufrufen externer Webseiten ist eine andere Funktion.'],
+ ['www-ssl','WWW-SSL · Webverwaltung über HTTPS','Sie bedienen WebFig im Browser. Bei HTTPS verschlüsselt TLS die Verbindung. Über das Zertifikat kann der Browser die Identität der Gegenstelle prüfen.','Sie rufen die Routerverwaltung über HTTPS auf und sehen sich im Browser das Zertifikat an.'],
+ ['ssh','SSH · Verschlüsselte Textkonsole','SSH steht für Secure Shell. Sie führen Textbefehle auf dem Router aus. Die Verbindung verschlüsselt Befehle und Antworten.','In einem Terminal fragen Sie den Zustand der Netzwerkanschlüsse ab. Der Router antwortet mit einer Liste.'],
+ ['winbox','WinBox · Grafische Verwaltung','WinBox ist ein Programm von MikroTik. Es zeigt Einstellungen in Fenstern und Menüs an. Der gleichnamige Dienst ermöglicht die Verbindung zum Router über IP.','In WinBox öffnen Sie „IP → Services“ und lesen die Diensteliste des Routers ab.'],
+ ['api','API · Schnittstelle für Programme','Eine Programmierschnittstelle ermöglicht den Austausch von Daten zwischen einem Programm und dem Router. Die klassische RouterOS-API verwendet keine TLS-Verschlüsselung.','Ein Programm fragt regelmäßig die Auslastung des Routers ab und zeichnet daraus ein Diagramm.'],
+ ['api-ssl','API-SSL · Verschlüsselte Programmschnittstelle','Ein Programm kann über die RouterOS-API Daten abfragen oder mit passenden Rechten Einstellungen verändern. TLS verschlüsselt die Verbindung.','Ein Überwachungsprogramm prüft das Zertifikat des Routers und liest über die verschlüsselte Verbindung die Auslastung aus.']
+]
+$('servicesHelp').onclick=()=>{
+ if($('serviceList')){displayHelp(false);return}
+ $('compare').hidden=true
+ $('servicesHelp').textContent='Zurück zur Lernhilfe'
+ $('bodyHelp').innerHTML='<b>Wählen Sie einen Dienst aus der WinBox-Liste.</b><div id="serviceList"></div><section id="serviceDescription" aria-live="polite"></section>'
+ const list=$('serviceList')
+ for(const [name,title,description,example] of serviceGlossary){
+  const button=document.createElement('button')
+  button.textContent=name
+  button.onclick=()=>{
+   for(const option of list.children)option.setAttribute('aria-pressed',String(option===button))
+   $('serviceDescription').innerHTML='<h3>'+title+'</h3><p>'+description+'</p><p><b>Beispiel aus dem Routerlabor</b><br>'+example+'</p>'
+  }
+  list.append(button)
+ }
+ list.firstElementChild.click()
+ $('guide').scrollTop=0
+}
 function displayHelp(building) {
+  $('servicesHelp').hidden=building||![2,4].includes(i)
+  $('servicesHelp').textContent='Dienste erkunden' 
   $('compare').hidden=i!==2
   $('compare').textContent=building?'Zurück zu den Fachbegriffen':'Gebäude und Türen erkunden'
   $('bodyHelp').innerHTML=building?buildingHelp:hints[i]
