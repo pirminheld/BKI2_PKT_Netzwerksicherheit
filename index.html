@@ -57,6 +57,8 @@ header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radiu
 #serviceDescription h3{color:#07584f;margin:0;font-size:1.1em}
 #serviceDescription p:last-child{margin-bottom:0}
 @media(max-width:600px){#serviceList{grid-template-columns:repeat(2,1fr)}#guide:has(#serviceList){padding:.8em}#guide:has(#serviceList) h2{font-size:1.05em}}
+.lookup{font-size:.94em;color:#b5eee0;margin:.15em 0 .45em}.lookup button{padding:0;border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:.16em;font-weight:700}
+
 </style>
 <main>
 <header><img class="fts" src="FTS_logo.png" alt="Feintechnikschule"><span class="topic">NETZWERKSICHERHEIT · 2BKI2</span><span id="step"></span><button id="share" aria-label="QR-Code vergrößern" onclick="document.getElementById('qrview').showModal()"><img src="QR_Code.png" alt=""><span>QR-Code</span></button></header>
@@ -167,6 +169,7 @@ function setupWorkshop(){
  }
  paint()
 }
+function openGlossary(){$('hint').click();$('servicesHelp').click()}
 const serviceGlossary=[
  ['telnet','Telnet · Textkonsole','Sie tippen Befehle auf dem PC ein. Der Router führt sie aus und sendet Text zurück. Telnet überträgt die Daten im Klartext.','Sie fragen per Textbefehl ab, wie lange der Router schon läuft.'],
  ['ftp','FTP · Dateien übertragen','FTP steht für File Transfer Protocol. Damit lassen sich Dateien zwischen einem PC und dem Speicher des Routers übertragen. Klassisches FTP verschlüsselt die Übertragung nicht.','Sie kopieren eine gespeicherte Konfigurationsdatei vom Router auf den PC.'],
@@ -222,7 +225,7 @@ const pages=[
   [
     "3 · Was bietet unser Router an?",
     "<b>WinBox → IP → Services</b><p><b>Physischer Port</b> · Die Buchse <b>ether2</b> verbindet den PC per Kabel.</p><p><b>Logischer Port</b> · Die TCP-Portnummer wählt den Dienst, z. B. WinBox (8291) oder SSH (22) – über dasselbe Kabel.</p><button id=\"portOpen\" onclick=\"document.getElementById('portGuide').showModal()\">WinBox-Beispieltabelle</button><button id=\"sample\" onclick=\"toggleSample()\">Ersatzdaten einblenden</button>",
-    "<h2>Arbeitsauftrag · Seite 2 · Partnerarbeit</h2><ol><li><b>Dienstetabelle</b> Lesen Sie Port, Status und Quelle in WinBox ab und füllen Sie alle acht Zeilen aus. Nichts ändern. Ohne Router nutzen Sie die Ersatzdaten.</li><li><b>3a</b> Zählen Sie die aktiven Dienste. Welchen prüfen Sie zuerst? Begründen Sie.</li><li><b>3b</b> Begründen Sie, ob eine leere Quellenliste die Erreichbarkeit aus dem Internet beweist.</li><li><b>3c</b> Öffnen Sie „Lernhilfe“ → „Gebäude und Türen erkunden“. Wählen Sie SSH. Testen Sie die drei Kombinationen vom Blatt. Tragen Sie jeweils Ja oder Nein und den Grund ein.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
+    "<h2>Arbeitsauftrag · Seite 2 · Partnerarbeit</h2><div class=\"lookup\">Dienste nachschlagen unter <button type=\"button\" onclick=\"openGlossary()\">Lernhilfe → Dienste erkunden</button></div><ol><li><b>Dienstetabelle</b> Tragen Sie Port, Status und Quelle aus WinBox ein. Nichts ändern. Ohne Router nutzen Sie die Ersatzdaten.</li><li><b>3a</b> Zählen Sie die aktiven Dienste. Welchen prüfen Sie zuerst? Begründen Sie.</li><li><b>3b</b> Begründen Sie, ob eine leere Quellenliste die Erreichbarkeit aus dem Internet beweist.</li><li><b>3c</b> Öffnen Sie „Lernhilfe“ → „Gebäude und Türen erkunden“. Wählen Sie SSH. Testen Sie die drei Kombinationen vom Blatt. Tragen Sie jeweils Ja oder Nein und den Grund ein.</li></ol><div class=\"pause\">Erst nach der Besprechung weitergehen.</div>",
     15
   ],
   [
@@ -234,7 +237,7 @@ const pages=[
   [
     "5 · Welche Dienste bleiben?",
     "<b>Dienste härten</b> bedeutet hier, unnötige Dienste abzuschalten und benötigte auf berechtigte Quellen zu beschränken.<p>Nur der Admin-PC 192.168.88.10 braucht WinBox über IP. DHCP und DNS müssen funktionieren. Eine einzelne IPv4-Adresse wird mit /32 angegeben.</p>",
-    "<h2>Arbeitsauftrag · Seite 4 · Partnerarbeit</h2><ol><li><b>5a</b> Lesen Sie den Planungsauftrag. Tragen Sie für alle acht Dienste den Sollzustand und die Begründung ein. Vergleichen Sie mit Seite 2 und markieren Sie die Änderungen.</li><li><b>5b</b> Beschreiben Sie einen erlaubten und einen gesperrten Zugriff über die Router-IP. Wie vermeiden Sie, sich auszusperren? Planen Sie nur auf Papier.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
+    "<h2>Arbeitsauftrag · Seite 4 · Partnerarbeit</h2><div class=\"lookup\">Dienste nachschlagen unter <button type=\"button\" onclick=\"openGlossary()\">Lernhilfe → Dienste erkunden</button></div><ol><li><b>5a</b> Lesen Sie den Planungsauftrag. Tragen Sie für alle acht Dienste den Sollzustand und die Begründung ein. Vergleichen Sie mit Seite 2 und markieren Sie die Änderungen.</li><li><b>5b</b> Beschreiben Sie einen erlaubten und einen gesperrten Zugriff über die Router-IP. Wie vermeiden Sie, sich auszusperren? Planen Sie nur auf Papier.</li></ol><div class=\"pause\">Erst nach der Besprechung weitergehen.</div>",
     25
   ],
   [
