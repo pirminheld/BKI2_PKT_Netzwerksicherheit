@@ -28,10 +28,18 @@ header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radiu
 .workshop details{margin-top:.55em;font-size:.91em}
 .workshop summary{cursor:pointer;font-weight:650;color:#005a56}
 @media(max-width:850px){.workshop{display:block}.workshop .checks div{padding:.18em 0}.workshop .controls p{margin:.12em 0}#guide:has(.workshop) h2{display:none}.scene{max-width:470px;margin:0 auto .6em}#guide:has(.workshop) #compare{float:none;display:block;font-size:.86em}.controls button{font-size:.97em}}
+
+#task{border:1px solid #649490;background:#103e40;border-radius:.68em;padding:.8em 1em;color:#fff9e9;font-weight:400}
+#task h2{color:#ffd492;font-size:1.04em;margin:0 0 .45em}
+#task ol:has(li:first-child>b){list-style:disc}#task ol{padding-left:1.35em;margin:0}
+#task li{margin:.33em 0;padding-left:.2em}
+#task li::marker,#task b{font-weight:700;color:#ffd492}
+#task .pause{margin-top:.65em;padding-top:.5em;border-top:1px solid #55817e;color:#b5eee0;font-size:.92em;font-weight:600}
+@media(min-width:950px){.lesson{display:grid;grid-template-columns: .87fr 1.35fr;gap:1em;align-items:start}.lesson article,#task{margin:0}.lesson{font-size:.92em}}
 </style>
 <main>
 <header><img class="fts" src="FTS_logo.png" alt="Feintechnikschule"><span class="topic">NETZWERKSICHERHEIT · 2BKI2</span><span id="step"></span><button id="share" aria-label="QR-Code vergrößern" onclick="document.getElementById('qrview').showModal()"><img src="QR_Code.png" alt=""><span>QR-Code</span></button></header>
-<h1 id="title"></h1><article id="facts"></article><aside id="task"></aside>
+<h1 id="title"></h1><div class="lesson"><article id="facts"></article><aside id="task"></aside></div>
 <footer><nav><button id="prev">← Zurück</button><button id="next">Weiter →</button></nav><button id="hint">Lernhilfe</button></footer>
 <a class="legal" href="impressum.html">Impressum &amp; Rechtliches</a></main>
 <dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><button id="compare" type="button" hidden>Gebäudevergleich</button><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
@@ -136,43 +144,43 @@ const pages=[
   [
     "1 · Wer darf den Router verwalten?",
     "Ein Gast öffnet die Anmeldeseite des Routers der Weihnachtswerkstatt. Er kennt das Passwort nicht. Nur der Admin-PC darf die Verwaltung erreichen.",
-    "Seite 1 · Was ist damit bewiesen? Was bleibt offen? Vergleichen Sie Ihre Einschätzung mit Ihrem Nachbarn.",
+    "<h2>Arbeitsauftrag · Seite 1 · Partnerarbeit</h2><ol><li>Besprechen Sie zu zweit, was der Gast tatsächlich erreicht hat.</li><li>Schreiben Sie auf dem Arbeitsblatt in Feld 1, was bewiesen ist und was über die Anmeldung offenbleibt.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
     5
   ],
   [
     "2 · Vier Vorfälle in der Werkstatt",
     "<b>Brute Force</b> bedeutet systematisches Ausprobieren vieler Kombinationen. <b>Schadsoftware</b> führt unerwünschte Aktionen aus. Beim <b>Abhören</b> liest jemand Daten mit. Beim <b>unbefugten Zugriff</b> nutzt jemand fremde Rechte.",
-    "Seite 1 · Ordnen Sie die vier Fälle auf dem Blatt zu. Nennen Sie je eine Folge und eine Schutzmaßnahme. Was unterscheidet Angriffsfläche und Bedrohung?",
+    "<h2>Arbeitsauftrag · Seite 1 · Partnerarbeit</h2><ol><li><b>2a</b> Lesen Sie die vier Fälle auf dem Blatt. Tragen Sie für jeden Fall den Begriff, eine mögliche Folge und eine Schutzmaßnahme in die Tabelle ein.</li><li><b>2b</b> Erklären Sie im Feld darunter am Beispiel des Gastes den Unterschied zwischen Angriffsfläche und Bedrohung.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
     15
   ],
   [
     "3 · Was bietet unser Router an?",
     "<b>WinBox → IP → Services</b><p>Ein Dienst bietet eine Funktion im Netz an. Der TCP-Port kennzeichnet den Zugang zu dieser Funktion. Die Quellenliste begrenzt, von welchen IP-Adressen der Dienst Anfragen annimmt.</p><button id=\"sample\" onclick=\"toggleSample()\">Ersatzdaten einblenden</button>",
-    "Seite 2 · Lesen Sie am eigenen Laborrouter Port, Status und Quellen ab. Keine Einstellungen ändern. Beweisen aktive Dienste eine Erreichbarkeit aus dem Internet?<p><b>3c ·</b> Öffnen Sie „Lernhilfe“ → „Gebäude und Türen erkunden“. Wählen Sie die SSH-Tür und testen Sie die drei Kombinationen vom Arbeitsblatt.</p>",
+    "<h2>Arbeitsauftrag · Seite 2 · Partnerarbeit</h2><ol><li><b>Dienstetabelle</b> Lesen Sie Port, Status und Quelle in WinBox ab und füllen Sie alle acht Zeilen aus. Nichts ändern. Ohne Router nutzen Sie die Ersatzdaten.</li><li><b>3a</b> Zählen Sie die aktiven Dienste. Welchen prüfen Sie zuerst? Begründen Sie.</li><li><b>3b</b> Begründen Sie, ob eine leere Quellenliste die Erreichbarkeit aus dem Internet beweist.</li><li><b>3c</b> Öffnen Sie „Lernhilfe“ → „Gebäude und Türen erkunden“. Wählen Sie SSH. Testen Sie die drei Kombinationen vom Blatt. Tragen Sie jeweils Ja oder Nein und den Grund ein.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
     15
   ],
   [
     "4 · Hat der Router alle Updates?",
     "<b>System → Resources → Version</b> zeigt RouterOS, das Betriebssystem.<p><b>System → RouterBOARD</b> zeigt die laufende und lokal verfügbare Version der Startfirmware RouterBOOT. Sie startet das Betriebssystem.</p>",
-    "Seite 3 · Nur ablesen. Kein Upgrade und kein Neustart. Ohne Gerät für 4a die fiktiven Werte aus 4b verwenden. Beurteilen Sie den fiktiven Herstellerhinweis und planen Sie die Wartung.",
+    "<h2>Arbeitsauftrag · Seite 3 · Partnerarbeit</h2><ol><li><b>4a</b> Tragen Sie die drei Versionswerte ein. Ohne Router nutzen Sie das Beispiel aus 4b. Kein Update und kein Neustart.</li><li><b>4b</b> Beurteilen Sie die Aussage des Kollegen. Schreiben Sie auf, was Sie empfehlen.</li><li><b>4c</b> Nummerieren Sie die Wartungsschritte von 1 bis 5.</li><li><b>4d</b> Erklären Sie, warum ein starkes Passwort allein nicht genügt.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
     15
   ],
   [
     "5 · Welche Dienste bleiben?",
     "<b>Dienste härten</b> bedeutet hier, unnötige Dienste abzuschalten und benötigte auf berechtigte Quellen zu beschränken.<p>Nur der Admin-PC 192.168.88.10 braucht WinBox über IP. DHCP und DNS müssen funktionieren. Eine einzelne IPv4-Adresse wird mit /32 angegeben.</p>",
-    "Seite 4 · Planen Sie den Sollzustand auf Papier. Markieren Sie Unterschiede zum Istzustand. Wie prüfen Sie den Zugang, ohne sich auszusperren?",
+    "<h2>Arbeitsauftrag · Seite 4 · Partnerarbeit</h2><ol><li><b>5a</b> Lesen Sie den Planungsauftrag. Tragen Sie für alle acht Dienste den Sollzustand und die Begründung ein. Vergleichen Sie mit Seite 2 und markieren Sie die Änderungen.</li><li><b>5b</b> Beschreiben Sie einen erlaubten und einen gesperrten Zugriff über die Router-IP. Wie vermeiden Sie, sich auszusperren? Planen Sie nur auf Papier.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
     25
   ],
   [
     "6 · Eine zweite Werkstatt",
     "Ein Wartungs-PC mit der festen IP-Adresse 192.168.88.20 benötigt zusätzlich eine verschlüsselte Textkonsole. Für Gäste gilt weiterhin kein Verwaltungszugriff.",
-    "Seite 4 · Welche Ausnahme brauchen Sie? Formulieren Sie die erlaubte Quelle, den Dienst und zwei erwartete Testergebnisse. Warum scheidet Telnet aus?",
+    "<h2>Arbeitsauftrag · Seite 4 · Partnerarbeit</h2><ol><li>Notieren Sie in Feld 6 den Dienst für die verschlüsselte Textkonsole und die erlaubte Quelladresse.</li><li>Beschreiben Sie das erwartete Ergebnis für den Wartungs-PC und den Gast-PC. Begründen Sie, warum Telnet entfällt.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
     10
   ],
   [
     "7 · Bereit für die Freigabe?",
     "Die Administration meldet, dass der Router wieder funktioniert. Sie entscheiden, ob die Werkstatt ihn einsetzen kann.",
-    "Seite 4 · Formulieren Sie einzeln drei konkrete Prüfungen vor der Freigabe. Geben Sie jeweils das erwartete Ergebnis an.",
+    "<h2>Arbeitsauftrag · Seite 4 · Einzelarbeit</h2><ol><li>Arbeiten Sie allein. Wählen Sie drei Prüfungen vor der Freigabe des Routers.</li><li>Schreiben Sie auf dem Arbeitsblatt in Feld 7 zu jeder Prüfung, was Sie kontrollieren und welches Ergebnis Sie erwarten.</li></ol><div class=\"pause\">Halten Sie Ihre drei Ergebnisse für die Besprechung bereit.</div>",
     5
   ]
 ]
@@ -182,7 +190,7 @@ $('facts').innerHTML='<b>Beispiel · Dienst und TCP-Port</b><p>Aktiv ohne Quelle
 $('backSample').onclick=()=>{$('facts').innerHTML=original}
 }
 let i=0
-function render(){$('step').textContent=(i+1)+' / '+pages.length;['title','facts','task'].forEach((id,j)=>$(id).innerHTML=pages[i][j]);$('prev').disabled=!i;$('next').disabled=i===pages.length-1}
+function render(){window.scrollTo(0,0);$('step').textContent=(i+1)+' / '+pages.length;['title','facts','task'].forEach((id,j)=>$(id).innerHTML=pages[i][j]);$('prev').disabled=!i;$('next').disabled=i===pages.length-1}
 
 $('prev').onclick=()=>{i--;render()};$('next').onclick=()=>{i++;render()}
 
