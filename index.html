@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtswerkstatt · 2BKI2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#092e32;color:#fff9e9;font:clamp(18px,2.1vw,38px)/1.32 system-ui}main{width:93%;max-width:1700px;margin:2vh auto}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:.45em;flex-wrap:wrap}header{color:#8fe7ce;font-size:.8em;font-weight:700;letter-spacing:.05em}h1{font-size:1.75em;line-height:1.1;margin:.5em 0}article{background:#fff9e9;color:#092e32;padding:.8em 1em;border-radius:.6em;border-left:.3em solid #ffbc63}p{margin:.5em 0}aside{margin:.7em 0;color:#ffcf86;font-weight:600}button{background:#15474b;color:white;border:1px solid #78aeaa;border-radius:.45em;font:inherit;padding:.45em .7em;cursor:pointer}button:hover,button:focus{outline:2px solid white}button:disabled{opacity:.35}footer{font-size:.76em;margin-top:1em;border-top:1px solid #49706f;padding-top:.8em}#time{font-variant-numeric:tabular-nums;font-size:1.35em}table{width:100%;border-collapse:collapse;font-size:.93em}td,th{text-align:left;padding:.18em;border-bottom:1px solid #b1c7bb}code{font-size:1.04em}small{color:#a7f4d0}
+@media screen and (min-aspect-ratio:3/2){body{font-size:min(2vw,3.2vh)}}
+dialog{margin:auto;width:min(92vw,48em);border:0;border-radius:.6em;padding:1.2em;background:#fff9e9;color:#092e32}dialog::backdrop{background:#03191bdb}dialog b{color:#005a56}dialog h2{margin:0 0 .45em;font-size:1.25em}dialog button{margin-top:.5em}#hint{background:#ffcf86;color:#142e31;font-weight:700}
+@media(max-width:720px){body{font-size:17px}main{width:91%}header{font-size:.72em}h1{font-size:1.55em}footer{font-size:.95em;gap:.8em}footer nav:nth-child(2){order:3;width:100%;justify-content:center}dialog{padding:1em}button{min-height:44px}article{padding:.8em}}
+</style>
+<main>
+<header><span>❄ &nbsp; NETZWERKSICHERHEIT &nbsp; / &nbsp; 2BKI2</span><span id="step"></span></header>
+<h1 id="title"></h1><article id="facts"></article><aside id="task"></aside>
+<footer><nav><button id="prev">← Zurück</button><button id="next">Weiter →</button></nav><nav><b id="time"></b><button id="run">Start</button><button id="reset">Neu</button></nav><button id="hint">Lernhilfe</button></footer>
+</main><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+function table(rows){return '<table>'+rows.split('/').map((r,i)=>'<tr>'+r.split('|').map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+
+const hints=[
+'<b>Erreichen</b> bedeutet, dass der Browser die Anmeldeseite laden kann.<p><b>Anmelden</b> bedeutet, dass der Router die Zugangsdaten akzeptiert. Erst danach kann ein Benutzer im Rahmen seiner Rechte Einstellungen ändern.</p>Welche dieser Beobachtungen hat der Gast tatsächlich gemacht?',
+'<b>Angriffsfläche</b> umfasst die erreichbaren Funktionen und Zugänge, etwa ein Anmeldeformular. <b>Bedrohung</b> ist ein mögliches Ereignis, das Schaden anrichten kann. Die <b>Folge</b> ist der Schaden selbst.<p><b>Werkzeugkasten</b> · HTTPS schützt Daten auf dem Übertragungsweg bei gültigem Zertifikat. Getrennte Sicherungen helfen bei Datenverlust. Unbekannte Anhänge vor dem Öffnen prüfen. Lange, einzigartige Passwörter und begrenzte Anmeldeversuche erschweren das Erraten. Bekannt gewordene Kennwörter ersetzen.</p>DNS übersetzt Namen in IP-Adressen. Ein fremder DNS-Server kann falsche Adressen liefern.',
+'<b>Status</b> · Ein X bzw. „disabled“ kennzeichnet einen deaktivierten Dienst. Auch dann kann ein Port eingetragen sein. Zählen Sie nur die acht Zeilen Ihres Blatts.<p><b>Quelle</b> · Ein leeres Feld schränkt die Herkunft am Dienst nicht ein. 192.168.88.0/24 bezeichnet ein ganzes Netz. Zusätzlich können etwa eine Firewall oder ein fehlender Netzweg Verbindungen verhindern.</p><b>Priorität</b> · Prüfen Sie, ob der Dienst gebraucht wird, wer ihn erreichen darf und ob Daten im Klartext übertragen werden. Telnet, FTP und HTTP bieten von sich aus keine Verschlüsselung.',
+'<b>Current Firmware</b> ist die laufende Startfirmware. <b>Upgrade Firmware</b> ist die lokal verfügbare Startfirmware. Für RouterOS prüfen Sie getrennt den Herstellerhinweis zur installierten Version.<p><b>Wartung</b> · Klären Sie zuerst, ob das Gerät betroffen und das Update geeignet ist. Planen Sie Ausfallzeit und Rückweg. Eine frische externe Sicherung gehört unmittelbar vor den Eingriff. Den Erfolg prüfen Sie nach dem Neustart.</p><b>Passwortschutz</b> · Software verarbeitet bereits vor der Anmeldung Daten. Enthält sie dabei einen Fehler, kann ein Sicherheitsupdate den Programmcode korrigieren.',
+'<b>Entscheidung</b> · Prüfen Sie zuerst den Bedarf, danach die erlaubten Quellen. Nutzen Sie die Funktionsspalte auf Seite 2. DHCP vergibt Netzwerkeinstellungen und DNS löst Namen auf. Beide werden getrennt von diesen acht Diensten verwaltet.<p><b>Testplan</b> · Prüfen Sie die feste Admin-IP. Planen Sie Sicherung und alternativen Zugang ein. Halten Sie den bisherigen Zugang offen, bis eine neue Sitzung funktioniert. Testen Sie dieselbe Router-IP von einem berechtigten und einem unberechtigten PC.</p>Eine MAC-Verbindung nutzt einen eigenen Zugang und prüft die IP-Beschränkung nicht.',
+'<b>Auswahl</b> · Vergleichen Sie auf Seite 2 die beiden Textkonsolen. Welche schützt auch Anmeldedaten bei der Übertragung?<p><b>Quelle</b> · 192.168.88.20/32 bezeichnet genau den Wartungs-PC. Eine Freigabe für 192.168.88.0/24 umfasst dagegen ein ganzes Netz.</p><b>Test</b> · Halten Sie Ziel und Dienst gleich und wechseln Sie den Ausgangs-PC. Was erwarten Sie jeweils?',
+'<b>Formulieren Sie prüfbar.</b> Schreiben Sie für jede Kontrolle auf, was Sie untersuchen und woran Sie den Erfolg erkennen.<p>Denken Sie an die benötigten Dienste, den Versionsstand und die Funktionen nach der Wartung.</p>Beispiel für die Formulierung aus einem anderen Bereich „Ich drucke eine Testseite. Der Drucker gibt sie vollständig aus.“']
+$('hint').onclick=()=>{$('heading').textContent=pages[i][0];$('bodyHelp').innerHTML=hints[i];$('guide').showModal()}
+const pages=[
+  [
+    "1 · Wer darf den Router verwalten?",
+    "Ein Gast öffnet die Anmeldeseite des Routers der Weihnachtswerkstatt. Er kennt das Passwort nicht. Nur der Admin-PC darf die Verwaltung erreichen.",
+    "Seite 1 · Was ist damit bewiesen? Was bleibt offen? Vergleichen Sie Ihre Einschätzung mit Ihrem Nachbarn.",
+    5
+  ],
+  [
+    "2 · Vier Vorfälle in der Werkstatt",
+    "<b>Brute Force</b> bedeutet systematisches Ausprobieren vieler Kombinationen. <b>Schadsoftware</b> führt unerwünschte Aktionen aus. Beim <b>Abhören</b> liest jemand Daten mit. Beim <b>unbefugten Zugriff</b> nutzt jemand fremde Rechte.",
+    "Seite 1 · Ordnen Sie die vier Fälle auf dem Blatt zu. Nennen Sie je eine Folge und eine Schutzmaßnahme. Was unterscheidet Angriffsfläche und Bedrohung?",
+    15
+  ],
+  [
+    "3 · Was bietet unser Router an?",
+    "<b>WinBox → IP → Services</b><p>Ein Dienst bietet eine Funktion im Netz an. Der TCP-Port kennzeichnet den Zugang zu dieser Funktion. Die Quellenliste begrenzt, von welchen IP-Adressen der Dienst Anfragen annimmt.</p><button id=\"sample\" onclick=\"toggleSample()\">Ersatzdaten einblenden</button>",
+    "Seite 2 · Lesen Sie am eigenen Laborrouter Port, Status und Quellen ab. Keine Einstellungen ändern. Beweisen aktive Dienste eine Erreichbarkeit aus dem Internet?",
+    15
+  ],
+  [
+    "4 · Hat der Router alle Updates?",
+    "<b>System → Resources → Version</b> zeigt RouterOS, das Betriebssystem.<p><b>System → RouterBOARD</b> zeigt die laufende und lokal verfügbare Version der Startfirmware RouterBOOT. Sie startet das Betriebssystem.</p>",
+    "Seite 3 · Nur ablesen. Kein Upgrade und kein Neustart. Ohne Gerät für 4a die fiktiven Werte aus 4b verwenden. Beurteilen Sie den fiktiven Herstellerhinweis und planen Sie die Wartung.",
+    15
+  ],
+  [
+    "5 · Welche Dienste bleiben?",
+    "<b>Dienste härten</b> bedeutet hier, unnötige Dienste abzuschalten und benötigte auf berechtigte Quellen zu beschränken.<p>Nur der Admin-PC 192.168.88.10 braucht WinBox über IP. DHCP und DNS müssen funktionieren. Eine einzelne IPv4-Adresse wird mit /32 angegeben.</p>",
+    "Seite 4 · Planen Sie den Sollzustand auf Papier. Markieren Sie Unterschiede zum Istzustand. Wie prüfen Sie den Zugang, ohne sich auszusperren?",
+    25
+  ],
+  [
+    "6 · Eine zweite Werkstatt",
+    "Ein Wartungs-PC mit der festen IP-Adresse 192.168.88.20 benötigt zusätzlich eine verschlüsselte Textkonsole. Für Gäste gilt weiterhin kein Verwaltungszugriff.",
+    "Seite 4 · Welche Ausnahme brauchen Sie? Formulieren Sie die erlaubte Quelle, den Dienst und zwei erwartete Testergebnisse. Warum scheidet Telnet aus?",
+    10
+  ],
+  [
+    "7 · Bereit für die Freigabe?",
+    "Die Administration meldet, dass der Router wieder funktioniert. Sie entscheiden, ob die Werkstatt ihn einsetzen kann.",
+    "Seite 4 · Formulieren Sie einzeln drei konkrete Prüfungen vor der Freigabe. Geben Sie jeweils das erwartete Ergebnis an.",
+    5
+  ]
+]
+const original=pages[2][1]
+function toggleSample(){
+$('facts').innerHTML='<b>Beispiel · Dienst und TCP-Port</b><p>Aktiv ohne Quellenbegrenzung<br>telnet 23 · ftp 21 · www 80 · winbox 8291 · api 8728</p><p>Aktiv nur für 192.168.88.0/24 &nbsp; ssh 22</p><p>Deaktiviert ohne Quelleneintrag &nbsp; www-ssl 443 · api-ssl 8729</p><button id="backSample">Zurück zum Auftrag</button>'
+$('backSample').onclick=()=>{$('facts').innerHTML=original}
+}
+let i=0,left,timer,end
+function clock(){$('time').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
+function stop(){clearInterval(timer);timer=null;$('run').textContent='Start'}
+function reset(){stop();left=pages[i][3]*60;clock()}
+function render(){reset();$('step').textContent=(i+1)+' / '+pages.length;['title','facts','task'].forEach((id,j)=>$(id).innerHTML=pages[i][j]);$('prev').disabled=!i;$('next').disabled=i===pages.length-1}
+
+$('prev').onclick=()=>{i--;render()};$('next').onclick=()=>{i++;render()};$('reset').onclick=reset
+$('run').onclick=()=>{if(timer)return stop();if(!left)reset();end=Date.now()+left*1000;$('run').textContent='Pause';timer=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));clock();if(!left)stop()},200)}
+render()
+</script></html>
