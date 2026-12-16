@@ -59,27 +59,28 @@ header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radiu
 @media(max-width:600px){#serviceList{grid-template-columns:repeat(2,1fr)}#guide:has(#serviceList){padding:.8em}#guide:has(#serviceList) h2{font-size:1.05em}}
 .lookup{font-size:.94em;color:#b5eee0;margin:.15em 0 .45em}.lookup button{padding:0;border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:.16em;font-weight:700}
 
+#portGuide{width:min(96vw,55em);padding:1em;font-size:clamp(16px,min(1.82vw,3vh),39px)}
+.readPorts{display:grid;grid-template-columns:1.26fr 1fr;gap:1em;align-items:start}
+.screenClip{overflow:hidden;border-radius:.4em;aspect-ratio:830/732;background:#19262e}
+.screenClip img{display:block;width:293.494%;max-width:none;height:auto}
+.readPorts :is(a,summary){color:#005a56;text-decoration:underline;cursor:pointer}
+.readPorts p{margin:.65em 0}
+@media(max-width:800px){.readPorts{display:block}.screenClip{margin-bottom:.75em}#portGuide{padding:.75em}}
 </style>
 <main>
 <header><img class="fts" src="FTS_logo.png" alt="Feintechnikschule"><span class="topic">NETZWERKSICHERHEIT · 2BKI2</span><span id="step"></span><button id="share" aria-label="QR-Code vergrößern" onclick="document.getElementById('qrview').showModal()"><img src="QR_Code.png" alt=""><span>QR-Code</span></button></header>
 <h1 id="title"></h1><div class="lesson"><article id="facts"></article><aside id="task"></aside></div>
 <footer><nav><button id="prev">← Zurück</button><button id="next">Weiter →</button></nav><button id="hint">Lernhilfe</button></footer>
 <a class="legal" href="impressum.html">Impressum &amp; Rechtliches</a></main><dialog id="portGuide" aria-labelledby="portHeading">
-<h2 id="portHeading">WinBox → IP → Services</h2>
-<p>Vereinfachte Beispielansicht · Lesen Sie die Werte an Ihrem eigenen Router ab.</p>
-<div class="servicePanel">
-<div class="serviceTitle">IP Service List</div>
-<table aria-label="Beispiel für die Diensteliste">
-<thead><tr><th scope="col">Status</th><th scope="col">Name</th><th scope="col" class="tcpNumber">Port</th><th scope="col">Available From</th></tr></thead>
-<tbody>
-<tr><td aria-label="aktiv"></td><td>ssh</td><td class="tcpNumber">22</td><td>192.168.88.0/24</td></tr>
-<tr><td aria-label="aktiv"></td><td>winbox</td><td class="tcpNumber">8291</td><td aria-label="leer"></td></tr>
-<tr class="inactive"><td>X</td><td>www-ssl</td><td class="tcpNumber">443</td><td aria-label="leer"></td></tr>
-</tbody></table></div>
-<p><b>So lesen Sie die erste Zeile</b> · SSH ist aktiv. Der Dienst nutzt TCP-Port 22 und lässt hier nur Quelladressen aus dem Netz 192.168.88.0/24 zu.</p>
-<p><b>Status</b> · X bedeutet deaktiviert. Auch dann bleibt die Portnummer eingetragen. In diesem Beispiel sind Zeilen ohne X aktiv.</p>
-<p><b>Quelle</b> · „Available From“ oder „Address“ zeigt die erlaubten Quelladressen. Bei einem leeren Feld tragen Sie einen Strich ein. Die Firewall kann den Zugriff weiterhin begrenzen.</p>
-<form method="dialog"><button>Zurück zu Aufgabe 3</button></form></dialog>
+<h2 id="portHeading">WinBox · IP → Services</h2>
+<div class="readPorts"><div class="screenClip"><img src="WinBox.png" alt="IP Service List des Laborrouters mit den Spalten Name, Port und Available From"></div>
+<div><b>So lesen Sie die Liste</b>
+<p><strong>D</strong> · dynamischer Eintrag. Überspringen Sie diese Zeilen.</p>
+<p><strong>X</strong> · deaktiviert &nbsp; <strong>I</strong> · ungültig<br>Bei <strong>XI</strong> tragen Sie „deaktiviert“ ein.</p>
+<p><b>Available From</b> ist die erlaubte Quelle. Ist das Feld leer, tragen Sie einen Strich (–) ein.</p>
+<details><summary>Welche Einträge sind dynamisch?</summary><p>dhcp und dhcpclient dienen der Adressvergabe, discover der Geräteerkennung und resolver der Namensauflösung über TCP und UDP.</p></details>
+<p><a href="WinBox.png" target="_blank" rel="noopener">Vollständigen Screenshot öffnen</a></p>
+<form method="dialog"><button>Zurück zu Aufgabe 3</button></form></div></div></dialog>
 <dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><button id="compare" type="button" hidden>Gebäudevergleich</button><button id="servicesHelp" type="button" hidden>Dienste erkunden</button><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
@@ -88,7 +89,7 @@ function table(rows){return '<table>'+rows.split('/').map((r,i)=>'<tr>'+r.split(
 const hints=[
 '<b>Erreichen</b> bedeutet, dass der Browser die Anmeldeseite laden kann.<p><b>Anmelden</b> bedeutet, dass der Router die Zugangsdaten akzeptiert. Erst danach kann ein Benutzer im Rahmen seiner Rechte Einstellungen ändern.</p>Welche dieser Beobachtungen hat der Gast tatsächlich gemacht?',
 '<b>Angriffsfläche</b> umfasst die erreichbaren Funktionen und Zugänge, etwa ein Anmeldeformular. <b>Bedrohung</b> ist ein mögliches Ereignis, das Schaden anrichten kann. Die <b>Folge</b> ist der Schaden selbst.<p><b>Werkzeugkasten</b> · HTTPS schützt Daten auf dem Übertragungsweg bei gültigem Zertifikat. Getrennte Sicherungen helfen bei Datenverlust. Unbekannte Anhänge vor dem Öffnen prüfen. Lange, einzigartige Passwörter und begrenzte Anmeldeversuche erschweren das Erraten. Bekannt gewordene Kennwörter ersetzen.</p>DNS übersetzt Namen in IP-Adressen. Ein fremder DNS-Server kann falsche Adressen liefern.',
-'<b>Status</b> · Ein X bzw. „disabled“ kennzeichnet einen deaktivierten Dienst. Auch dann kann ein Port eingetragen sein. Zählen Sie nur die acht Zeilen Ihres Blatts.<p><b>Quelle</b> · Ein leeres Feld schränkt die Herkunft am Dienst nicht ein. 192.168.88.0/24 bezeichnet ein ganzes Netz. Zusätzlich können etwa eine Firewall oder ein fehlender Netzweg Verbindungen verhindern.</p><b>Priorität</b> · Prüfen Sie, ob der Dienst gebraucht wird, wer ihn erreichen darf und ob Daten im Klartext übertragen werden. Telnet, FTP und HTTP bieten von sich aus keine Verschlüsselung.',
+'<b>D</b> · dynamisch, überspringen. <b>X</b> · deaktiviert. <b>I</b> · ungültig. Bei XI gelten beide Kennzeichen.<p><b>Available From</b> · Ein leeres Feld schränkt die Quell-IP am Dienst nicht ein. Firewall und Netzweg können Zugriffe trotzdem verhindern.</p><b>3c</b> · Die Gebäudegrafik ist ein eigener Übungsfall. Verwenden Sie dort die Regeln im Modell.',
 '<b>Current Firmware</b> ist die laufende Startfirmware. <b>Upgrade Firmware</b> ist die lokal verfügbare Startfirmware. Für RouterOS prüfen Sie getrennt den Herstellerhinweis zur installierten Version.<p><b>Wartung</b> · Klären Sie zuerst, ob das Gerät betroffen und das Update geeignet ist. Planen Sie Ausfallzeit und Rückweg. Eine frische externe Sicherung gehört unmittelbar vor den Eingriff. Den Erfolg prüfen Sie nach dem Neustart.</p><b>Passwortschutz</b> · Software verarbeitet bereits vor der Anmeldung Daten. Enthält sie dabei einen Fehler, kann ein Sicherheitsupdate den Programmcode korrigieren.',
 '<b>Entscheidung</b> · Prüfen Sie zuerst den Bedarf, danach die erlaubten Quellen. Nutzen Sie die Funktionsspalte auf Seite 2. DHCP vergibt Netzwerkeinstellungen und DNS löst Namen auf. Beide werden getrennt von diesen acht Diensten verwaltet.<p><b>Testplan</b> · Prüfen Sie die feste Admin-IP. Planen Sie Sicherung und alternativen Zugang ein. Halten Sie den bisherigen Zugang offen, bis eine neue Sitzung funktioniert. Testen Sie dieselbe Router-IP von einem berechtigten und einem unberechtigten PC.</p>Eine MAC-Verbindung nutzt einen eigenen Zugang und prüft die IP-Beschränkung nicht.',
 '<b>Auswahl</b> · Vergleichen Sie auf Seite 2 die beiden Textkonsolen. Welche schützt auch Anmeldedaten bei der Übertragung?<p><b>Quelle</b> · 192.168.88.20/32 bezeichnet genau den Wartungs-PC. Eine Freigabe für 192.168.88.0/24 umfasst dagegen ein ganzes Netz.</p><b>Test</b> · Halten Sie Ziel und Dienst gleich und wechseln Sie den Ausgangs-PC. Was erwarten Sie jeweils?',
@@ -127,13 +128,13 @@ const buildingHelp = `<div class="workshop"><div>
 <p><b>Quellenliste</b> · An der Tür wird geprüft, von welchen IP-Adressen Anfragen kommen dürfen.</p>
 <p><b>Passwort</b> · Wie ein Schlüssel gehört es zur Anmeldung. Wer bis zur Tür kommt, darf noch lange nicht hinein.</p>
 <strong>Welche Türen braucht die Werkstatt wirklich?</strong></div></details></div>
-<div class="controls"><b>Tippen Sie auf eine Tür.</b>
-<p>Die Türnummer zeigt den TCP-Port.</p>
+<div class="controls"><b>3c · Fiktives Modell</b>
+<p>Hier gilt eine eigene SSH-Quellenliste. Tippen Sie auf eine Tür.</p>
 <div id="sourcePick"><button>LAN-PC</button><button>Gast-PC</button></div>
 <div id="sourceIP"></div>
 <div id="gatePick"><button>Firewall erlaubt</button><button>Firewall sperrt</button></div>
 <div id="journey" aria-live="polite"></div>
-<details><summary>Was gilt in diesem Beispiel?</summary><p>SSH erlaubt 192.168.88.0/24. WinBox hat keine Quellenbegrenzung. HTTPS ist deaktiviert. Die Firewall lässt sich hier nur im Modell umschalten.</p></details>
+<details><summary>Regeln im Modell</summary><p>SSH erlaubt 192.168.88.0/24. WinBox hat keine Quellenbegrenzung. HTTPS ist deaktiviert. Die Firewall lässt sich hier nur im Modell umschalten.</p></details>
 </div></div>`
 function setupWorkshop(){
  const entries=[['SSH',22,'Textkonsole'],['WinBox',8291,'Routerverwaltung'],['HTTPS',443,'Webverwaltung']]
@@ -171,14 +172,54 @@ function setupWorkshop(){
 }
 function openGlossary(){$('hint').click();$('servicesHelp').click()}
 const serviceGlossary=[
- ['telnet','Telnet · Textkonsole','Sie tippen Befehle auf dem PC ein. Der Router führt sie aus und sendet Text zurück. Telnet überträgt die Daten im Klartext.','Sie fragen per Textbefehl ab, wie lange der Router schon läuft.'],
- ['ftp','FTP · Dateien übertragen','FTP steht für File Transfer Protocol. Damit lassen sich Dateien zwischen einem PC und dem Speicher des Routers übertragen. Klassisches FTP verschlüsselt die Übertragung nicht.','Sie kopieren eine gespeicherte Konfigurationsdatei vom Router auf den PC.'],
- ['www','WWW · Webverwaltung über HTTP','Der Router stellt seine Bedienoberfläche WebFig im Browser bereit. HTTP überträgt die Daten im Klartext.','Sie geben die Routeradresse im Browser ein und sehen die Anmeldeseite. Das Aufrufen externer Webseiten ist eine andere Funktion.'],
- ['www-ssl','WWW-SSL · Webverwaltung über HTTPS','Sie bedienen WebFig im Browser. Bei HTTPS verschlüsselt TLS die Verbindung. Über das Zertifikat kann der Browser die Identität der Gegenstelle prüfen.','Sie rufen die Routerverwaltung über HTTPS auf und sehen sich im Browser das Zertifikat an.'],
- ['ssh','SSH · Verschlüsselte Textkonsole','SSH steht für Secure Shell. Sie führen Textbefehle auf dem Router aus. Die Verbindung verschlüsselt Befehle und Antworten.','In einem Terminal fragen Sie den Zustand der Netzwerkanschlüsse ab. Der Router antwortet mit einer Liste.'],
- ['winbox','WinBox · Grafische Verwaltung','WinBox ist ein Programm von MikroTik. Es zeigt Einstellungen in Fenstern und Menüs an. Der gleichnamige Dienst ermöglicht die Verbindung zum Router über IP.','In WinBox öffnen Sie „IP → Services“ und lesen die Diensteliste des Routers ab.'],
- ['api','API · Schnittstelle für Programme','Eine Programmierschnittstelle ermöglicht den Austausch von Daten zwischen einem Programm und dem Router. Die klassische RouterOS-API verwendet keine TLS-Verschlüsselung.','Ein Programm fragt regelmäßig die Auslastung des Routers ab und zeichnet daraus ein Diagramm.'],
- ['api-ssl','API-SSL · Verschlüsselte Programmschnittstelle','Ein Programm kann über die RouterOS-API Daten abfragen oder mit passenden Rechten Einstellungen verändern. TLS verschlüsselt die Verbindung.','Ein Überwachungsprogramm prüft das Zertifikat des Routers und liest über die verschlüsselte Verbindung die Auslastung aus.']
+  [
+    "api",
+    "API · Schnittstelle für Programme",
+    "Eine Programmierschnittstelle ermöglicht den Austausch von Daten zwischen einem Programm und dem Router. Die klassische RouterOS-API verwendet keine TLS-Verschlüsselung.",
+    "Ein Programm fragt regelmäßig die Auslastung des Routers ab und zeichnet daraus ein Diagramm."
+  ],
+  [
+    "api-ssl",
+    "API-SSL · Verschlüsselte Programmschnittstelle",
+    "Ein Programm kann über die RouterOS-API Daten abfragen oder mit passenden Rechten Einstellungen verändern. TLS verschlüsselt die Verbindung.",
+    "Ein Überwachungsprogramm prüft das Zertifikat des Routers und liest über die verschlüsselte Verbindung die Auslastung aus."
+  ],
+  [
+    "ftp",
+    "FTP · Dateien übertragen",
+    "FTP steht für File Transfer Protocol. Damit lassen sich Dateien zwischen einem PC und dem Speicher des Routers übertragen. Klassisches FTP verschlüsselt die Übertragung nicht.",
+    "Sie kopieren eine gespeicherte Konfigurationsdatei vom Router auf den PC."
+  ],
+  [
+    "ssh",
+    "SSH · Verschlüsselte Textkonsole",
+    "SSH steht für Secure Shell. Sie führen Textbefehle auf dem Router aus. Die Verbindung verschlüsselt Befehle und Antworten.",
+    "In einem Terminal fragen Sie den Zustand der Netzwerkanschlüsse ab. Der Router antwortet mit einer Liste."
+  ],
+  [
+    "telnet",
+    "Telnet · Textkonsole",
+    "Sie tippen Befehle auf dem PC ein. Der Router führt sie aus und sendet Text zurück. Telnet überträgt die Daten im Klartext.",
+    "Sie fragen per Textbefehl ab, wie lange der Router schon läuft."
+  ],
+  [
+    "winbox",
+    "WinBox · Grafische Verwaltung",
+    "WinBox ist ein Programm von MikroTik. Es zeigt Einstellungen in Fenstern und Menüs an. Der gleichnamige Dienst ermöglicht die Verbindung zum Router über IP.",
+    "In WinBox öffnen Sie „IP → Services“ und lesen die Diensteliste des Routers ab."
+  ],
+  [
+    "www",
+    "WWW · Webverwaltung über HTTP",
+    "Der Router stellt seine Bedienoberfläche WebFig im Browser bereit. HTTP überträgt die Daten im Klartext.",
+    "Sie geben die Routeradresse im Browser ein und sehen die Anmeldeseite. Das Aufrufen externer Webseiten ist eine andere Funktion."
+  ],
+  [
+    "www-ssl",
+    "WWW-SSL · Webverwaltung über HTTPS",
+    "Sie bedienen WebFig im Browser. Bei HTTPS verschlüsselt TLS die Verbindung. Über das Zertifikat kann der Browser die Identität der Gegenstelle prüfen.",
+    "Sie rufen die Routerverwaltung über HTTPS auf und sehen sich im Browser das Zertifikat an."
+  ]
 ]
 $('servicesHelp').onclick=()=>{
  if($('serviceList')){displayHelp(false);return}
@@ -224,8 +265,8 @@ const pages=[
   ],
   [
     "3 · Was bietet unser Router an?",
-    "<b>WinBox → IP → Services</b><p><b>Physischer Port</b> · Die Buchse <b>ether2</b> verbindet den PC per Kabel.</p><p><b>Logischer Port</b> · Die TCP-Portnummer wählt den Dienst, z. B. WinBox (8291) oder SSH (22) – über dasselbe Kabel.</p><button id=\"portOpen\" onclick=\"document.getElementById('portGuide').showModal()\">WinBox-Beispieltabelle</button><button id=\"sample\" onclick=\"toggleSample()\">Ersatzdaten einblenden</button>",
-    "<h2>Arbeitsauftrag · Seite 2 · Partnerarbeit</h2><div class=\"lookup\">Dienste nachschlagen unter <button type=\"button\" onclick=\"openGlossary()\">Lernhilfe → Dienste erkunden</button></div><ol><li><b>Dienstetabelle</b> Tragen Sie Port, Status und Quelle aus WinBox ein. Nichts ändern. Ohne Router nutzen Sie die Ersatzdaten.</li><li><b>3a</b> Zählen Sie die aktiven Dienste. Welchen prüfen Sie zuerst? Begründen Sie.</li><li><b>3b</b> Begründen Sie, ob eine leere Quellenliste die Erreichbarkeit aus dem Internet beweist.</li><li><b>3c</b> Öffnen Sie „Lernhilfe“ → „Gebäude und Türen erkunden“. Wählen Sie SSH. Testen Sie die drei Kombinationen vom Blatt. Tragen Sie jeweils Ja oder Nein und den Grund ein.</li></ol><div class=\"pause\">Erst nach der Besprechung weitergehen.</div>",
+    "<b>WinBox → IP → Services</b><p><b>Physischer Port</b> · Kabelbuchse, z. B. ether2.</p><p><b>Logischer Port</b> · Die TCP-Portnummer bestimmt den Dienst.</p><p><b>D</b> dynamisch · <b>X</b> deaktiviert · <b>I</b> ungültig</p><button id=\"portOpen\" onclick=\"document.getElementById('portGuide').showModal()\">WinBox-Screenshot öffnen</button>",
+    "<h2>Arbeitsauftrag · Seite 2 · Partnerarbeit</h2><div class=\"lookup\">Dienste nachschlagen unter <button type=\"button\" onclick=\"openGlossary()\">Lernhilfe → Dienste erkunden</button></div><ol><li><b>Dienstetabelle</b> Lesen Sie Port, Status und Quelle ab. Überspringen Sie D-Zeilen. Ohne Router nutzen Sie den Screenshot. Nichts ändern.</li><li><b>3a</b> Wie viele der acht Dienste sind aktiv?</li><li><b>3b</b> Begründen Sie, ob eine leere Quellenliste die Erreichbarkeit aus dem Internet beweist.</li><li><b>3c</b> Fiktives Modell · Lernhilfe → Gebäude und Türen erkunden → SSH. Testen Sie die drei Fälle und notieren Sie jeweils Ja oder Nein mit Grund.</li></ol><div class=\"pause\">Erst nach der Besprechung weitergehen.</div>",
     15
   ],
   [
@@ -237,7 +278,7 @@ const pages=[
   [
     "5 · Welche Dienste bleiben?",
     "<b>Dienste härten</b> bedeutet hier, unnötige Dienste abzuschalten und benötigte auf berechtigte Quellen zu beschränken.<p>Nur der Admin-PC 192.168.88.10 braucht WinBox über IP. DHCP und DNS müssen funktionieren. Eine einzelne IPv4-Adresse wird mit /32 angegeben.</p>",
-    "<h2>Arbeitsauftrag · Seite 4 · Partnerarbeit</h2><div class=\"lookup\">Dienste nachschlagen unter <button type=\"button\" onclick=\"openGlossary()\">Lernhilfe → Dienste erkunden</button></div><ol><li><b>5a</b> Lesen Sie den Planungsauftrag. Tragen Sie für alle acht Dienste den Sollzustand und die Begründung ein. Vergleichen Sie mit Seite 2 und markieren Sie die Änderungen.</li><li><b>5b</b> Beschreiben Sie einen erlaubten und einen gesperrten Zugriff über die Router-IP. Wie vermeiden Sie, sich auszusperren? Planen Sie nur auf Papier.</li></ol><div class=\"pause\">Erst nach der Besprechung weitergehen.</div>",
+    "<h2>Arbeitsauftrag · Seite 4 · Partnerarbeit</h2><div class=\"lookup\">Dienste nachschlagen unter <button type=\"button\" onclick=\"openGlossary()\">Lernhilfe → Dienste erkunden</button></div><ol><li><b>5a</b> Tragen Sie alle acht Sollzustände ein. Begründen Sie zwei Entscheidungen Ihrer Wahl. Markieren Sie Änderungen gegenüber Seite 2.</li><li><b>5b</b> Beschreiben Sie einen erlaubten und einen gesperrten Zugriff über die Router-IP. Wie vermeiden Sie, sich auszusperren? Planen Sie nur auf Papier.</li></ol><div class=\"pause\">Erst nach der Besprechung weitergehen.</div>",
     25
   ],
   [
@@ -253,11 +294,7 @@ const pages=[
     5
   ]
 ]
-const original=pages[2][1]
-function toggleSample(){
-$('facts').innerHTML='<b>Beispiel · Dienst und TCP-Port</b><p>Aktiv ohne Quellenbegrenzung<br>telnet 23 · ftp 21 · www 80 · winbox 8291 · api 8728</p><p>Aktiv nur für 192.168.88.0/24 &nbsp; ssh 22</p><p>Deaktiviert ohne Quelleneintrag &nbsp; www-ssl 443 · api-ssl 8729</p><button id="backSample">Zurück zum Auftrag</button>'
-$('backSample').onclick=()=>{$('facts').innerHTML=original}
-}
+
 let i=0
 function render(){window.scrollTo(0,0);$('step').textContent=(i+1)+' / '+pages.length;['title','facts','task'].forEach((id,j)=>$(id).innerHTML=pages[i][j]);$('prev').disabled=!i;$('next').disabled=i===pages.length-1}
 
