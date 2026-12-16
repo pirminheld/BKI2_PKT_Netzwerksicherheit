@@ -36,12 +36,39 @@ header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radiu
 #task li::marker,#task b{font-weight:700;color:#ffd492}
 #task .pause{margin-top:.65em;padding-top:.5em;border-top:1px solid #55817e;color:#b5eee0;font-size:.92em;font-weight:600}
 @media(min-width:950px){.lesson{display:grid;grid-template-columns: .87fr 1.35fr;gap:1em;align-items:start}.lesson article,#task{margin:0}.lesson{font-size:.92em}}
-</style>
+#portGuide{width:min(96vw,49em);font-size:clamp(16px,min(2vw,3.15vh),36px)}
+.servicePanel{border:1px solid #72879a;border-radius:.42em;overflow:hidden;background:white;color:#142e41}
+.serviceTitle{background:#234666;color:white;font-weight:650;padding:.34em .6em}
+.servicePanel table{font-variant-numeric:tabular-nums}
+.servicePanel :is(td,th){border:1px solid #c6d1d9;padding:.33em .6em}
+.servicePanel th{background:#dfebf5}
+.servicePanel .tcpNumber{background:#ffedbd;font-weight:bold}
+.servicePanel .inactive{color:#59606a;background:#edf0f1}
+.servicePanel tr>:first-child{text-align:center}
+#portOpen{background:#ffcf86;color:#142e31;border-color:#946632;font-weight:650}
+#portOpen,#facts #sample{font-size:.86em;margin:.22em .2em .08em 0}
+#portOpen:focus-visible,#portGuide button:focus-visible{outline:3px solid #097064}
+@media(max-width:600px){#portGuide{padding:.75em}.servicePanel table{font-size:clamp(12px,3.6vw,16px)}.servicePanel :is(td,th){padding:.55em .18em}.servicePanel td:last-child{overflow-wrap:anywhere}}</style>
 <main>
 <header><img class="fts" src="FTS_logo.png" alt="Feintechnikschule"><span class="topic">NETZWERKSICHERHEIT · 2BKI2</span><span id="step"></span><button id="share" aria-label="QR-Code vergrößern" onclick="document.getElementById('qrview').showModal()"><img src="QR_Code.png" alt=""><span>QR-Code</span></button></header>
 <h1 id="title"></h1><div class="lesson"><article id="facts"></article><aside id="task"></aside></div>
 <footer><nav><button id="prev">← Zurück</button><button id="next">Weiter →</button></nav><button id="hint">Lernhilfe</button></footer>
-<a class="legal" href="impressum.html">Impressum &amp; Rechtliches</a></main>
+<a class="legal" href="impressum.html">Impressum &amp; Rechtliches</a></main><dialog id="portGuide" aria-labelledby="portHeading">
+<h2 id="portHeading">WinBox → IP → Services</h2>
+<p>Vereinfachte Beispielansicht · Lesen Sie die Werte an Ihrem eigenen Router ab.</p>
+<div class="servicePanel">
+<div class="serviceTitle">IP Service List</div>
+<table aria-label="Beispiel für die Diensteliste">
+<thead><tr><th scope="col">Status</th><th scope="col">Name</th><th scope="col" class="tcpNumber">Port</th><th scope="col">Available From</th></tr></thead>
+<tbody>
+<tr><td aria-label="aktiv"></td><td>ssh</td><td class="tcpNumber">22</td><td>192.168.88.0/24</td></tr>
+<tr><td aria-label="aktiv"></td><td>winbox</td><td class="tcpNumber">8291</td><td aria-label="leer"></td></tr>
+<tr class="inactive"><td>X</td><td>www-ssl</td><td class="tcpNumber">443</td><td aria-label="leer"></td></tr>
+</tbody></table></div>
+<p><b>So lesen Sie die erste Zeile</b> · SSH ist aktiv. Der Dienst nutzt TCP-Port 22 und lässt hier nur Quelladressen aus dem Netz 192.168.88.0/24 zu.</p>
+<p><b>Status</b> · X bedeutet deaktiviert. Auch dann bleibt die Portnummer eingetragen. In diesem Beispiel sind Zeilen ohne X aktiv.</p>
+<p><b>Quelle</b> · „Available From“ oder „Address“ zeigt die erlaubten Quelladressen. Bei einem leeren Feld tragen Sie einen Strich ein. Die Firewall kann den Zugriff weiterhin begrenzen.</p>
+<form method="dialog"><button>Zurück zu Aufgabe 3</button></form></dialog>
 <dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><button id="compare" type="button" hidden>Gebäudevergleich</button><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
@@ -155,7 +182,7 @@ const pages=[
   ],
   [
     "3 · Was bietet unser Router an?",
-    "<b>WinBox → IP → Services</b><p>Ein Dienst bietet eine Funktion im Netz an. Der TCP-Port kennzeichnet den Zugang zu dieser Funktion. Die Quellenliste begrenzt, von welchen IP-Adressen der Dienst Anfragen annimmt.</p><button id=\"sample\" onclick=\"toggleSample()\">Ersatzdaten einblenden</button>",
+    "<b>WinBox → IP → Services</b><p><b>Physischer Port</b> · Die Buchse <b>ether2</b> verbindet den PC per Kabel.</p><p><b>Logischer Port</b> · Die TCP-Portnummer wählt den Dienst, z. B. WinBox (8291) oder SSH (22) – über dasselbe Kabel.</p><button id=\"portOpen\" onclick=\"document.getElementById('portGuide').showModal()\">WinBox-Beispieltabelle</button><button id=\"sample\" onclick=\"toggleSample()\">Ersatzdaten einblenden</button>",
     "<h2>Arbeitsauftrag · Seite 2 · Partnerarbeit</h2><ol><li><b>Dienstetabelle</b> Lesen Sie Port, Status und Quelle in WinBox ab und füllen Sie alle acht Zeilen aus. Nichts ändern. Ohne Router nutzen Sie die Ersatzdaten.</li><li><b>3a</b> Zählen Sie die aktiven Dienste. Welchen prüfen Sie zuerst? Begründen Sie.</li><li><b>3b</b> Begründen Sie, ob eine leere Quellenliste die Erreichbarkeit aus dem Internet beweist.</li><li><b>3c</b> Öffnen Sie „Lernhilfe“ → „Gebäude und Türen erkunden“. Wählen Sie SSH. Testen Sie die drei Kombinationen vom Blatt. Tragen Sie jeweils Ja oder Nein und den Grund ein.</li></ol><div class=\"pause\">Warten Sie auf die gemeinsame Besprechung, bevor Sie weitergehen.</div>",
     15
   ],
