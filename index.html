@@ -8,13 +8,13 @@ dialog{margin:auto;width:min(92vw,48em);border:0;border-radius:.6em;padding:1.2e
 @media(max-width:720px){body{font-size:17px}main{width:91%}header{font-size:.72em}h1{font-size:1.55em}footer{font-size:.95em;gap:.8em}footer nav:nth-child(2){order:3;width:100%;justify-content:center}dialog{padding:1em}button{min-height:44px}article{padding:.8em}}
 header{flex-wrap:nowrap;gap:.7em}.fts{height:2.4em;background:white;border-radius:.28em;padding:.22em}.topic{margin-right:auto}#step{white-space:nowrap}#share{display:flex;align-items:center;gap:.55em;padding:.2em .5em;font-size:.88em}#share img{height:2.45em}#qrview{width:min(94vw,30em);text-align:center}#qrview img{width:min(75vw,48vh);display:block;margin:auto}#qrview a{font-size:.77em;color:#124c52;overflow-wrap:anywhere}.legal{display:inline-block;color:#a7f4d0;font-size:.68em;margin-top:.85em}
 @media(max-width:720px){header{font-size:12px;gap:6px;letter-spacing:0}.topic{font-size:11px}#share span{display:none}#share{padding:3px}#share img{height:36px}.legal{font-size:15px}}
-</style>
+#compare{background:#ffcf86;color:#142e31;margin:0 0 .65em;font-weight:600}#compare:focus-visible{outline:3px solid #005a56}.house{font-size:.94em}.house p{margin:.36em 0}.house strong{color:#005a56}</style>
 <main>
 <header><img class="fts" src="FTS_logo.png" alt="Feintechnikschule"><span class="topic">NETZWERKSICHERHEIT · 2BKI2</span><span id="step"></span><button id="share" aria-label="QR-Code vergrößern" onclick="document.getElementById('qrview').showModal()"><img src="QR_Code.png" alt=""><span>QR-Code</span></button></header>
 <h1 id="title"></h1><article id="facts"></article><aside id="task"></aside>
 <footer><nav><button id="prev">← Zurück</button><button id="next">Weiter →</button></nav><nav><b id="time"></b><button id="run">Start</button><button id="reset">Neu</button></nav><button id="hint">Lernhilfe</button></footer>
 <a class="legal" href="impressum.html">Impressum &amp; Rechtliches</a></main>
-<dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
+<dialog id="qrview"><h2>Schülerseite öffnen</h2><img src="QR_Code.png" alt="QR-Code zur Schülerseite"><a href="https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/">https://pirminheld.github.io/BKI2_PKT_Netzwerksicherheit/</a><form method="dialog"><button>Schließen</button></form></dialog><dialog id="guide" aria-labelledby="heading"><h2 id="heading"></h2><button id="compare" type="button" hidden>Gebäudevergleich</button><div id="bodyHelp"></div><form method="dialog"><button>Zurück zur Aufgabe</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
 function table(rows){return '<table>'+rows.split('/').map((r,i)=>'<tr>'+r.split('|').map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
@@ -27,7 +27,23 @@ const hints=[
 '<b>Entscheidung</b> · Prüfen Sie zuerst den Bedarf, danach die erlaubten Quellen. Nutzen Sie die Funktionsspalte auf Seite 2. DHCP vergibt Netzwerkeinstellungen und DNS löst Namen auf. Beide werden getrennt von diesen acht Diensten verwaltet.<p><b>Testplan</b> · Prüfen Sie die feste Admin-IP. Planen Sie Sicherung und alternativen Zugang ein. Halten Sie den bisherigen Zugang offen, bis eine neue Sitzung funktioniert. Testen Sie dieselbe Router-IP von einem berechtigten und einem unberechtigten PC.</p>Eine MAC-Verbindung nutzt einen eigenen Zugang und prüft die IP-Beschränkung nicht.',
 '<b>Auswahl</b> · Vergleichen Sie auf Seite 2 die beiden Textkonsolen. Welche schützt auch Anmeldedaten bei der Übertragung?<p><b>Quelle</b> · 192.168.88.20/32 bezeichnet genau den Wartungs-PC. Eine Freigabe für 192.168.88.0/24 umfasst dagegen ein ganzes Netz.</p><b>Test</b> · Halten Sie Ziel und Dienst gleich und wechseln Sie den Ausgangs-PC. Was erwarten Sie jeweils?',
 '<b>Formulieren Sie prüfbar.</b> Schreiben Sie für jede Kontrolle auf, was Sie untersuchen und woran Sie den Erfolg erkennen.<p>Denken Sie an die benötigten Dienste, den Versionsstand und die Funktionen nach der Wartung.</p>Beispiel für die Formulierung aus einem anderen Bereich „Ich drucke eine Testseite. Der Drucker gibt sie vollständig aus.“']
-$('hint').onclick=()=>{$('heading').textContent=pages[i][0];$('bodyHelp').innerHTML=hints[i];$('guide').showModal()}
+const buildingHelp = `<div class="house">
+<strong>Stellen Sie sich den Router als Gebäude vor.</strong>
+<p><b>IP-Adresse</b> · Die Anschrift führt zum richtigen Gebäude.</p>
+<p><b>TCP-Port</b> · Die Türnummer zeigt, wo Sie anklopfen.</p>
+<p><b>Dienst</b> · Hinter der Tür wird eine Aufgabe erledigt. Hinter Tür 8291 finden Sie im Beispiel die Verwaltung über WinBox.</p>
+<p><b>Firewall</b> · Der Sicherheitsdienst am Eingang kann den Weg zur Tür sperren.</p>
+<p><b>Quellenliste</b> · An der Tür wird geprüft, von welchen IP-Adressen Anfragen kommen dürfen.</p>
+<p><b>Passwort</b> · Wie ein Schlüssel gehört es zur Anmeldung. Wer bis zur Tür kommt, darf noch lange nicht hinein.</p>
+<strong>Welche Türen braucht die Werkstatt wirklich?</strong></div>`
+function displayHelp(building) {
+  $('compare').hidden=i!==2
+  $('compare').textContent=building?'Zurück zu den Fachbegriffen':'Router als Gebäude erklären'
+  $('bodyHelp').innerHTML=building?buildingHelp:hints[i]
+  $('guide').scrollTop=0
+}
+$('compare').onclick=()=>displayHelp(!$('bodyHelp').querySelector('.house'))
+$('hint').onclick=()=>{$('heading').textContent=pages[i][0];displayHelp(false);$('guide').showModal();$('guide').scrollTop=0}
 const pages=[
   [
     "1 · Wer darf den Router verwalten?",
